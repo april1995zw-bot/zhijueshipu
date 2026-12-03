@@ -2,6 +2,30 @@ import type { Food, FoodLogEntry, MealPreset, NutrientProfile, Recipe } from './
 import { format1, scaleProfile, sumProfiles } from './nutrients.ts'
 import { perServing } from './recipes.ts'
 
+export type FoodShare = {
+  readonly name: string
+  readonly grams: number
+  readonly share: number
+}
+
+export function foodShares(
+  entries: readonly { readonly name: string; readonly nutrients: NutrientProfile }[],
+  gramsOf: (profile: NutrientProfile) => number,
+): FoodShare[] {
+  const gramsByName = new Map<string, number>()
+  for (const entry of entries) {
+    const grams = gramsOf(entry.nutrients)
+    if (!(grams > 0)) continue
+    gramsByName.set(entry.name, (gramsByName.get(entry.name) ?? 0) + grams)
+  }
+  let total = 0
+  for (const grams of gramsByName.values()) total += grams
+  if (!(total > 0)) return []
+  return [...gramsByName.entries()]
+    .map(([name, grams]) => ({ name, grams, share: grams / total }))
+    .sort((a, b) => b.grams - a.grams || a.name.localeCompare(b.name, 'zh'))
+}
+
 export function amountLabel(quantity: number, unit: FoodLogEntry['unit']): string {
   if (unit === 'g') return `${format1(quantity)} g`
   return `${format1(quantity)} 份`

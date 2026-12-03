@@ -7,6 +7,11 @@ const dayFormat = new Intl.DateTimeFormat('zh-CN', {
 
 const intFormat = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 0 })
 
+export function formatMonth(iso: string): string {
+  const [year, month] = iso.split('-')
+  return `${year}年${Number(month)}月`
+}
+
 export function formatDay(iso: string): string {
   const [year, month, day] = iso.split('-').map(Number)
   return dayFormat.format(new Date(year, (month ?? 1) - 1, day ?? 1))

@@ -686,6 +686,133 @@ ol.steps {
   gap: 8px;
 }
 
+.month-title {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+}
+
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+}
+
+.cal-weekday {
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 4px 0;
+}
+
+.cal button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  line-height: 1;
+}
+
+.cal button[aria-pressed='true'] {
+  background: var(--rose);
+  color: #fff;
+}
+
+.cal button[aria-current='date']:not([aria-pressed='true']) {
+  box-shadow: inset 0 0 0 1.5px var(--rose);
+}
+
+.cal-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.cal-dot.is-ok {
+  background: var(--ok);
+}
+
+.cal-dot.is-warn {
+  background: var(--warn);
+}
+
+.cal-dot.is-over {
+  background: var(--over);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.donut-fig {
+  margin: 0;
+  min-width: 0;
+}
+
+.ring.donut {
+  width: min(132px, 38vw);
+}
+
+.donut-num {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.legend p {
+  display: flex;
+  align-items: center;
+}
+
+.swatch {
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.share {
+  padding: 8px 0 0;
+}
+
+.share-track {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.share-fill {
+  display: block;
+  height: 100%;
+}
+
+section h3 {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
