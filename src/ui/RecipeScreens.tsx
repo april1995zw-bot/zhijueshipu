@@ -88,7 +88,7 @@ export function RecipesScreen() {
       {shown.length === 0 ? (
         <p>{route.budget ? '没有食谱落在剩余额度里。' : '没有食谱符合这些条件。'}</p>
       ) : null}
-      <ul>
+      <ul className="sheet">
         {shown.map((recipe) => {
           const profile = perServing(recipe, foods)
           const href = hrefFor({ ...route, screen: { kind: 'recipe', id: recipe.id } })

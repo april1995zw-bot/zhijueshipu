@@ -26,7 +26,7 @@ export function statusClass(status: TrafficLight): string {
 }
 
 export function StatusText({ status }: { status: TrafficLight }) {
-  return <span className={statusClass(status)}>{STATUS_LABEL[status]}</span>
+  return <span className={`status-dot ${statusClass(status)}`}>{STATUS_LABEL[status]}</span>
 }
 
 export function FitText({ fit }: { fit: DietFit }) {

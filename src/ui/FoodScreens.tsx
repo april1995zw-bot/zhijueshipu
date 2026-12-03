@@ -57,7 +57,7 @@ export function FoodList({
         ))}
       </div>
       {shown.length === 0 ? <p>没有符合的食材。换个词，或把红绿灯改成全部。</p> : null}
-      <ul>
+      <ul className="sheet">
         {shown.map((food) => (
           <li key={food.id} className="cv">
             <div className="row">

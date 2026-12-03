@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type CSSProperties, type FormEvent } from 'react'
 import { addDays } from '../domain/dates.ts'
 import { policyForDay, withPolicySnapshot } from '../domain/days.ts'
 import { entriesFromPreset, entriesOn, presetFromEntries, rescaleEntry, sumEntries } from '../domain/log.ts'
@@ -18,10 +18,12 @@ export function TodayScreen() {
   const profile = sumEntries(day)
   const ratios = macroRatios(profile)
   const net = netCarbs(profile)
-  const left = remainingNet(net, state.policy)
   const policy = policyForDay(state.dayLogs, route.date, state.policy, today)
+  const left = remainingNet(net, policy)
   const signal = carbSignal(net, policy.netCarbLimit)
   const tone = signalClass(signal)
+  const turn =
+    policy.netCarbLimit > 0 ? Math.max(0, Math.min(left / policy.netCarbLimit, 1)) * 360 : 0
 
   function savePreset(event: FormEvent) {
     event.preventDefault()
@@ -70,9 +72,6 @@ export function TodayScreen() {
           </button>
         </div>
         {route.date === today ? <p className="muted">{formatDay(route.date)}</p> : null}
-        <button type="button" className="badge" onClick={() => go({ tab: 'me', screen: { kind: 'main' } }, 'push')}>
-          {route.date === today ? policy.name : `这天按${policy.name}`}
-        </button>
         {route.date !== today ? (
           <button type="button" onClick={() => go({ date: today }, 'push')}>
             回到今天
@@ -80,16 +79,26 @@ export function TodayScreen() {
         ) : null}
       </header>
 
-      <section>
-        <h2>净碳水</h2>
-        <p className="muted">剩余</p>
-        <p className="hero-line">
-          <span className={`hero-num ${tone}`}>{format1(left)}</span>
-          <span className="hero-unit">克</span>
-        </p>
-        <p className={tone}>{SIGNAL_LABEL[signal]}</p>
+      <section className="stack">
+        <h2 className="sr">净碳水</h2>
+        <button type="button" className="pill" onClick={() => go({ tab: 'me', screen: { kind: 'main' } }, 'push')}>
+          {route.date === today ? policy.name : `这天按${policy.name}`}
+        </button>
+        <div
+          className={`ring ${tone}`}
+          style={{ '--turn': `${turn}deg` } as CSSProperties}
+          role="img"
+          aria-label={`已吃 ${format1(net)} 克，上限 ${format1(policy.netCarbLimit)} 克，${SIGNAL_LABEL[signal]}`}
+        >
+          <div className="ring-hole">
+            <p className="muted">{left >= 0 ? '还可以吃' : '超出了'}</p>
+            <p className={`hero-num ${tone}`}>{format1(Math.abs(left))}</p>
+            <p className="muted">克净碳水</p>
+          </div>
+        </div>
         <p className="num">
           已吃 {format1(net)} / {format1(policy.netCarbLimit)} g
+          <span className={tone}> {SIGNAL_LABEL[signal]}</span>
         </p>
       </section>
 

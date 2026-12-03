@@ -38,17 +38,17 @@ function WeightChart({
   return (
     <figure className="stack">
       <svg className="chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
-        <line x1={pad} y1={height - pad} x2={width - pad} y2={height - pad} stroke="#2a2a2a" />
+        <line x1={pad} y1={height - pad} x2={width - pad} y2={height - pad} stroke="#f3e4e8" />
         {points.length > 1 ? (
           <polyline
             fill="none"
-            stroke="#f4f4f4"
+            stroke="#e9899e"
             strokeWidth="1.5"
             points={points.map((point) => `${xAt(point.index)},${yAt(point.kg)}`).join(' ')}
           />
         ) : null}
         {points.map((point) => (
-          <circle key={point.date} cx={xAt(point.index)} cy={yAt(point.kg)} r="2.5" fill="#f4f4f4" />
+          <circle key={point.date} cx={xAt(point.index)} cy={yAt(point.kg)} r="2.5" fill="#e9899e" />
         ))}
       </svg>
       <figcaption className="wrap">{label}</figcaption>

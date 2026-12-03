@@ -1,18 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --bg: #000;
-  --text: #f4f4f4;
-  --muted: #a3a3a3;
-  --line: #2a2a2a;
-  --ok: #34d399;
-  --warn: #f5b942;
-  --over: #f07167;
-  --track: #161616;
-  --fat: #f4f4f4;
-  --pro: #a3a3a3;
-  --carb: #5c5c5c;
+  color-scheme: light;
+  --bg: #fff6f4;
+  --card: #fff;
+  --text: #4a3036;
+  --muted: #9a7b84;
+  --line: #f3e4e8;
+  --rose: #e9899e;
+  --rose-deep: #c45d78;
+  --blush: #fde8ee;
+  --butter: #f6d48a;
+  --ok: #6eae8c;
+  --warn: #d9a441;
+  --over: #e07a78;
+  --track: #f7eeea;
+  --fat: #f0c56e;
+  --pro: #8fbf9f;
+  --carb: #e9899e;
   font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", system-ui, sans-serif;
 }
 
@@ -24,7 +29,9 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--bg);
+  background:
+    radial-gradient(120% 36% at 50% -8%, #fde8ee 0%, transparent 58%),
+    var(--bg);
   color: var(--text);
   font-size: 16px;
   line-height: 1.5;
@@ -60,9 +67,9 @@ button,
 input,
 select,
 textarea {
-  background: #000;
+  background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 14px;
   min-height: 44px;
 }
 
@@ -73,13 +80,13 @@ button {
 
 button:active,
 a:active {
-  background: #141414;
+  background: var(--blush);
 }
 
 @media (hover: hover) {
   button:hover,
   a:hover {
-    border-color: #f4f4f4;
+    border-color: var(--rose);
   }
 }
 
@@ -94,7 +101,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid #f4f4f4;
+  outline: 2px solid var(--rose);
   outline-offset: 2px;
 }
 
@@ -106,8 +113,8 @@ textarea {
 }
 
 select {
-  background-color: #000;
-  color: #f4f4f4;
+  background-color: var(--card);
+  color: var(--text);
 }
 
 textarea {
@@ -120,7 +127,7 @@ input[type='checkbox'] {
   min-width: 1.25rem;
   height: 1.25rem;
   min-height: 1.25rem;
-  accent-color: #f4f4f4;
+  accent-color: var(--rose);
 }
 
 h1,
@@ -193,9 +200,10 @@ legend {
   left: 12px;
   top: -48px;
   z-index: 30;
-  background: #f4f4f4;
-  color: #000;
+  background: var(--rose);
+  color: #fff;
   padding: 8px 12px;
+  border-radius: 14px;
 }
 
 .skip:focus {
@@ -269,10 +277,11 @@ legend {
 .hero-num {
   font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
-  font-size: clamp(4rem, 22vw, 6rem);
-  font-weight: 500;
-  line-height: 0.85;
+  font-size: clamp(2.6rem, 12vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1;
   letter-spacing: -0.04em;
+  color: var(--text);
 }
 
 .hero-unit {
@@ -281,9 +290,18 @@ legend {
 }
 
 .section {
-  margin-top: 28px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.stack > section,
+.card,
+.sheet {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 10px 28px rgba(74, 48, 54, 0.05);
 }
 
 .stack {
@@ -308,6 +326,8 @@ legend {
   display: flex;
   width: 100%;
   height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
   background: var(--track);
 }
 
@@ -349,11 +369,24 @@ legend {
   margin: 0;
 }
 
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 .entry,
 .row {
   border-top: 1px solid var(--line);
   padding: 12px 0;
   min-width: 0;
+}
+
+.entry:first-child,
+.row:first-child,
+li:first-child > .row {
+  border-top: 0;
+  padding-top: 0;
 }
 
 .row {
@@ -416,7 +449,9 @@ legend {
 }
 
 .banner {
-  border: 1px solid var(--line);
+  background: var(--blush);
+  border: 1px solid transparent;
+  border-radius: 16px;
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -478,10 +513,11 @@ pre {
 
 .segment a[aria-selected='true'],
 .choices button[aria-pressed='true'],
-.tags button[aria-pressed='true'] {
-  background: #f4f4f4;
-  color: #000;
-  border-color: #f4f4f4;
+.tags button[aria-pressed='true'],
+.lights button[aria-pressed='true'] {
+  background: var(--rose);
+  color: #fff;
+  border-color: var(--rose);
 }
 
 .tags {
@@ -490,9 +526,13 @@ pre {
   gap: 8px;
 }
 
-.badge {
+.badge,
+.pill {
   align-self: flex-start;
-  color: var(--muted);
+  background: var(--butter);
+  color: var(--text);
+  border-color: transparent;
+  border-radius: 999px;
 }
 
 .lights {
@@ -514,7 +554,7 @@ pre {
   z-index: 20;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: #000;
+  background: rgba(255, 255, 255, 0.94);
   border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -532,8 +572,9 @@ pre {
 }
 
 .tabs a[aria-current='page'] {
-  color: var(--text);
-  box-shadow: inset 0 2px 0 #f4f4f4;
+  color: var(--rose-deep);
+  font-weight: 600;
+  box-shadow: inset 0 2px 0 var(--rose);
 }
 
 .dock {
@@ -542,7 +583,7 @@ pre {
   right: 0;
   bottom: 0;
   z-index: 20;
-  background: #000;
+  background: rgba(255, 255, 255, 0.96);
   border-top: 1px solid var(--line);
   padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
   overscroll-behavior: contain;
@@ -561,19 +602,67 @@ pre {
 }
 
 .primary {
-  background: #f4f4f4;
-  color: #000;
-  border-color: #f4f4f4;
+  background: var(--rose);
+  color: #fff;
+  border-color: var(--rose);
 }
 
 .primary:active {
-  background: #d6d6d6;
+  background: var(--rose-deep);
 }
 
 .chart {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.ring {
+  --ring: var(--rose);
+  --turn: 0deg;
+  width: min(220px, 68vw);
+  margin: 4px auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--ring) var(--turn), var(--track) 0);
+}
+
+.ring.is-ok {
+  --ring: var(--ok);
+}
+
+.ring.is-warn {
+  --ring: var(--butter);
+}
+
+.ring.is-over {
+  --ring: var(--over);
+}
+
+.ring-hole {
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.status-dot::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  vertical-align: 0.05em;
 }
 
 table {

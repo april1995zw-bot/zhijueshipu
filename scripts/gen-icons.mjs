@@ -32,8 +32,9 @@ function paint(x, y, size) {
   const needle = Math.abs(dy) < 0.016 && dx > -0.4 && dx < 0.06
   const hub = radius < 0.04
   const tick = Math.abs(dx) < 0.012 && dy < -0.54 && dy > -0.66
-  if (ring || needle || hub || tick) return [244, 244, 244, 255]
-  return [0, 0, 0, 255]
+  if (hub) return [246, 212, 138, 255]
+  if (ring || needle || tick) return [233, 137, 158, 255]
+  return [255, 246, 244, 255]
 }
 
 function png(size) {
