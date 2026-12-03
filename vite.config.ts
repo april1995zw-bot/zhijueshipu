@@ -12,9 +12,9 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'KetoLog',
-        short_name: 'KetoLog',
-        description: '个人生酮饮食、食谱和身体记录',
+        name: '澄酮',
+        short_name: '澄酮',
+        description: '澄酮：生酮饮食、食谱和身体记录',
         lang: 'zh-CN',
         start_url: '/',
         scope: '/',

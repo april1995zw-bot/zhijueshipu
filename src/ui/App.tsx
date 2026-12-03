@@ -69,7 +69,8 @@ export function App({ repo }: { repo: KetoRepository }) {
           跳到主要内容
         </a>
         <main id="main" tabIndex={-1} className="main">
-          <h1 translate="no">KetoLog</h1>
+          <h1 translate="no">澄酮</h1>
+          <p className="muted">生酮饮食记录</p>
           {store.loadError ? (
             <>
               <p>{store.loadError}</p>

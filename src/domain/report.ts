@@ -77,7 +77,7 @@ export function buildAgentReport(input: AgentReportInput): string {
   const dates = dateRange(input.endDate, input.days)
   const scope = input.days === 1 ? `${input.endDate}（今日）` : `${dates[0]} 至 ${input.endDate}（最近 7 天）`
   const header = [
-    '# KetoLog 简报',
+    '# 澄酮简报',
     `范围：${scope}`,
     '',
     '## 策略',

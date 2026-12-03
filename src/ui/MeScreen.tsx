@@ -100,7 +100,7 @@ export function MeScreen() {
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = `ketolog-${route.date}.json`
+    link.download = `澄酮-${route.date}.json`
     document.body.append(link)
     link.click()
     link.remove()
@@ -113,7 +113,7 @@ export function MeScreen() {
       <header className="page-head">
         <h1>我与导出</h1>
         <p>
-          <span translate="no">KetoLog</span> 只存在这台设备上。换浏览器或清掉站点数据，记录就没了。
+          <span translate="no">澄酮</span>记的是生酮饮食，只存在这台设备上。换浏览器或清掉站点数据，记录就没了。
         </p>
       </header>
 
@@ -230,7 +230,7 @@ export function MeScreen() {
                 }
                 if (!isKetoState(parsed)) {
                   setPending(null)
-                  setImportError('这份 JSON 不是 KetoLog 的备份。')
+                  setImportError('这份 JSON 不是澄酮的备份。')
                   return
                 }
                 setImportError('')

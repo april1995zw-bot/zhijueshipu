@@ -653,7 +653,7 @@ export function MarkdownScreen() {
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = 'ketolog-recipes.md'
+    link.download = '澄酮-食谱.md'
     document.body.append(link)
     link.click()
     link.remove()
