@@ -1,9 +1,10 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { RECIPES } from '../data/recipes.ts'
+import { policyForDay, withPolicySnapshot } from '../domain/days.ts'
 import { entriesOn, entryFromRecipe, sumEntries } from '../domain/log.ts'
 import { parseRecipeMarkdown, serializeRecipes, type MarkdownIssue } from '../domain/markdown.ts'
 import { format1, macroCalories, netCarbs, scaleProfile } from '../domain/nutrients.ts'
-import { ketoFit, remainingNet } from '../domain/policy.ts'
+import { dietFit, remainingNet } from '../domain/policy.ts'
 import { filterRecipes, perServing } from '../domain/recipes.ts'
 import type { MealSlot, Recipe, RecipeIngredient } from '../domain/types.ts'
 import { useApp } from './context.tsx'
@@ -26,9 +27,10 @@ import {
 import { hrefFor } from './route.ts'
 
 export function RecipesScreen() {
-  const { state, route, go, foods, recipes } = useApp()
+  const { state, today, route, go, foods, recipes } = useApp()
   const dayNet = netCarbs(sumEntries(entriesOn(state.entries, route.date)))
-  const left = remainingNet(dayNet, state.policy)
+  const dayPolicy = policyForDay(state.dayLogs, route.date, state.policy, today)
+  const left = remainingNet(dayNet, dayPolicy)
   const customIds = new Set(state.customRecipes.map((recipe) => recipe.id))
   const shown = filterRecipes(recipes, {
     keyword: route.q,
@@ -104,7 +106,7 @@ export function RecipesScreen() {
                     {profile ? ` 净碳 ${format1(netCarbs(profile))} g` : ''}
                   </span>
                 </a>
-                {profile ? <FitText fit={ketoFit(profile)} /> : null}
+                {profile ? <FitText fit={dietFit(profile, state.policy)} /> : null}
               </div>
               {customIds.has(recipe.id) ? (
                 <a
@@ -132,7 +134,7 @@ export function RecipesScreen() {
 }
 
 export function RecipeDetailScreen({ id }: { id: string }) {
-  const { recipes, foods, route, go, update, notify, state } = useApp()
+  const { recipes, foods, today, route, go, update, notify, state } = useApp()
   const recipe = recipes.find((item) => item.id === id)
   const [picked, setPicked] = useState(1)
   const [custom, setCustom] = useState('')
@@ -160,7 +162,7 @@ export function RecipeDetailScreen({ id }: { id: string }) {
       setError('配料对不上食材，不能记。')
       return
     }
-    update((current) => ({ ...current, entries: [...current.entries, entry] }))
+    update((current) => withPolicySnapshot({ ...current, entries: [...current.entries, entry] }, route.date, today))
     notify(`已记到${formatDay(route.date)}`)
     go({ tab: 'today', screen: { kind: 'main' } }, 'push')
   }
@@ -178,7 +180,7 @@ export function RecipeDetailScreen({ id }: { id: string }) {
           <>
             <ProfileList profile={profile} />
             <p>
-              适配 <FitText fit={ketoFit(profile)} />
+              适配 <FitText fit={dietFit(profile, state.policy)} />
             </p>
           </>
         ) : (
@@ -561,7 +563,7 @@ export function RecipeEditScreen({ id }: { id: string | null }) {
         <>
           <ProfileList profile={live} />
           <p>
-            适配 <FitText fit={ketoFit(live)} />
+            适配 <FitText fit={dietFit(live, state.policy)} />
             <span className="muted"> {format1(macroCalories(live))} kcal</span>
           </p>
         </>
@@ -653,7 +655,7 @@ export function MarkdownScreen() {
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = '澄酮-食谱.md'
+    link.download = '知觉食谱-食谱.md'
     document.body.append(link)
     link.click()
     link.remove()

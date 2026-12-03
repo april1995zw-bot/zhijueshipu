@@ -10,8 +10,7 @@ const foods: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 10, protein: 20, totalCarbs: 5, fiber: 1 },
     servingHint: '100g',
-    ketoStatus: 'green',
-    ketoNote: '测试',
+    note: '测试',
   },
   {
     id: 'b',
@@ -19,8 +18,7 @@ const foods: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0, protein: 0, totalCarbs: 10, fiber: 4 },
     servingHint: '50g',
-    ketoStatus: 'yellow',
-    ketoNote: '测试',
+    note: '测试',
   },
 ]
 

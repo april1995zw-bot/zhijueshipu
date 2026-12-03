@@ -33,6 +33,6 @@ export function AppProvider({ value, children }: { value: AppApi; children: Reac
 
 export function useApp(): AppApi {
   const value = useContext(AppContext)
-  if (!value) throw new Error('澄酮界面缺少数据。')
+  if (!value) throw new Error('知觉食谱界面缺少数据。')
   return value
 }

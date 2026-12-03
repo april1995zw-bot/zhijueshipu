@@ -1,4 +1,4 @@
-import type { KetoStatus, MealSlot } from '../domain/types.ts'
+import type { MealSlot, TrafficLight } from '../domain/types.ts'
 
 export type TabId = 'today' | 'recipes' | 'record' | 'me'
 
@@ -21,7 +21,7 @@ export type Route = {
   meal: MealSlot | ''
   quick: boolean
   budget: boolean
-  light: KetoStatus | ''
+  light: TrafficLight | ''
   screen: Screen
 }
 
@@ -40,7 +40,7 @@ function isTab(value: string | null): value is TabId {
   return value === 'today' || value === 'recipes' || value === 'record' || value === 'me'
 }
 
-function isLight(value: string | null): value is KetoStatus {
+function isLight(value: string | null): value is TrafficLight {
   return value === 'green' || value === 'yellow' || value === 'red'
 }
 

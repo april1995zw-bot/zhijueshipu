@@ -5,9 +5,9 @@ export type NutrientProfile = {
   readonly fiber: number
 }
 
-export type KetoStatus = 'green' | 'yellow' | 'red'
+export type TrafficLight = 'green' | 'yellow' | 'red'
 
-export type KetoFit = '黄金生酮' | '高蛋白低碳' | '需控量'
+export type DietFit = '契合当前策略' | '高蛋白低碳' | '需控量'
 
 export type CarbSignal = 'ok' | 'warn' | 'over'
 
@@ -23,8 +23,7 @@ export type Food = {
   readonly category: string
   readonly per100g: NutrientProfile
   readonly servingHint: string
-  readonly ketoStatus: KetoStatus
-  readonly ketoNote: string
+  readonly note: string
 }
 
 export type RecipeIngredient = {
@@ -104,16 +103,31 @@ export type ElectrolyteShortcut = {
   readonly magnesiumMg: number
 }
 
-export type KetoPolicy = {
+export type DietPolicy = {
+  readonly id: string
+  readonly name: string
   readonly netCarbLimit: number
   readonly fatRatio: number
   readonly proteinRatio: number
   readonly carbRatio: number
+  readonly greenMax: number
+  readonly yellowMax: number
+}
+
+export type Sensation = {
+  readonly tags: readonly string[]
+  readonly note?: string
+}
+
+export type DayLog = {
+  readonly date: string
+  readonly policySnapshot?: DietPolicy
+  readonly sensation?: Sensation
 }
 
 export type KetoState = {
   readonly version: 1
-  readonly policy: KetoPolicy
+  readonly policy: DietPolicy
   readonly customFoods: readonly Food[]
   readonly customRecipes: readonly Recipe[]
   readonly entries: readonly FoodLogEntry[]
@@ -122,4 +136,5 @@ export type KetoState = {
   readonly water: readonly DailyWater[]
   readonly electrolytes: readonly DailyElectrolytes[]
   readonly shortcuts: readonly ElectrolyteShortcut[]
+  readonly dayLogs: readonly DayLog[]
 }

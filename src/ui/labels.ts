@@ -1,6 +1,6 @@
-import type { CarbSignal, KetoStatus, MealSlot } from '../domain/types.ts'
+import type { CarbSignal, MealSlot, TrafficLight } from '../domain/types.ts'
 
-export const STATUS_LABEL: Record<KetoStatus, string> = {
+export const STATUS_LABEL: Record<TrafficLight, string> = {
   green: '绿灯',
   yellow: '黄灯',
   red: '红灯',

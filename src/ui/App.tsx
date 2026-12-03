@@ -35,8 +35,8 @@ function TabBar() {
   const tabs = [
     ['today', '今日'],
     ['recipes', '食谱'],
-    ['record', '记录'],
-    ['me', '我与导出'],
+    ['record', '体知'],
+    ['me', '策略与导出'],
   ] as const
   return (
     <nav className="tabs" aria-label="主要">
@@ -69,8 +69,8 @@ export function App({ repo }: { repo: KetoRepository }) {
           跳到主要内容
         </a>
         <main id="main" tabIndex={-1} className="main">
-          <h1 translate="no">澄酮</h1>
-          <p className="muted">生酮饮食记录</p>
+          <h1 translate="no">知觉食谱 · Percept</h1>
+          <p className="muted">饮食与身体记录</p>
           {store.loadError ? (
             <>
               <p>{store.loadError}</p>

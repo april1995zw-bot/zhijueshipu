@@ -477,10 +477,22 @@ pre {
 }
 
 .segment a[aria-selected='true'],
-.choices button[aria-pressed='true'] {
+.choices button[aria-pressed='true'],
+.tags button[aria-pressed='true'] {
   background: #f4f4f4;
   color: #000;
   border-color: #f4f4f4;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  align-self: flex-start;
+  color: var(--muted);
 }
 
 .lights {

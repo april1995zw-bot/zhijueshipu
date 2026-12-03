@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { format1, macroCalories, macroRatios, netCarbs } from '../domain/nutrients.ts'
-import type { CarbSignal, KetoFit, KetoStatus, MacroRatios, NutrientProfile } from '../domain/types.ts'
+import type { CarbSignal, DietFit, MacroRatios, NutrientProfile, TrafficLight } from '../domain/types.ts'
 import { STATUS_LABEL } from './labels.ts'
 import { hrefFor, type Route } from './route.ts'
 import { useApp } from './context.tsx'
@@ -19,17 +19,17 @@ export function signalClass(signal: CarbSignal): string {
   return 'is-ok'
 }
 
-export function statusClass(status: KetoStatus): string {
+export function statusClass(status: TrafficLight): string {
   if (status === 'red') return 'is-over'
   if (status === 'yellow') return 'is-warn'
   return 'is-ok'
 }
 
-export function StatusText({ status }: { status: KetoStatus }) {
+export function StatusText({ status }: { status: TrafficLight }) {
   return <span className={statusClass(status)}>{STATUS_LABEL[status]}</span>
 }
 
-export function FitText({ fit }: { fit: KetoFit }) {
+export function FitText({ fit }: { fit: DietFit }) {
   return <span className="tag">{fit}</span>
 }
 

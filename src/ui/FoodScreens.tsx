@@ -1,25 +1,31 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { FOODS } from '../data/foods.ts'
+import { withPolicySnapshot } from '../domain/days.ts'
 import { entryFromFood, profileForGrams } from '../domain/log.ts'
-import type { Food, KetoStatus } from '../domain/types.ts'
+import { foodLight } from '../domain/policy.ts'
+import type { Food, TrafficLight } from '../domain/types.ts'
 import { formatDay } from './format.ts'
 import { newId } from './id.ts'
-import { STATUS_LABEL } from './labels.ts'
 import { readNumber } from './number.ts'
 import { useApp } from './context.tsx'
 import { BackButton, CatalogSwitch, Field, LeaveChoice, ProfileList, SearchField, StatusText, useBeforeUnload } from './widgets.tsx'
 
-const LIGHTS: readonly { id: KetoStatus | ''; label: string }[] = [
+const LIGHTS: readonly { id: TrafficLight | ''; label: string }[] = [
   { id: '', label: '全部' },
   { id: 'green', label: '绿灯' },
   { id: 'yellow', label: '黄灯' },
   { id: 'red', label: '红灯' },
 ]
 
-function visibleFoods(foods: readonly Food[], query: string, light: KetoStatus | ''): Food[] {
+function visibleFoods(
+  foods: readonly Food[],
+  query: string,
+  light: TrafficLight | '',
+  policy: Parameters<typeof foodLight>[1],
+): Food[] {
   const keyword = query.trim()
   return foods.filter((food) => {
-    if (light && food.ketoStatus !== light) return false
+    if (light && foodLight(food.per100g, policy) !== light) return false
     if (!keyword) return true
     return food.name.includes(keyword) || food.category.includes(keyword)
   })
@@ -31,7 +37,7 @@ export function FoodList({
   onPick: (id: string) => void
 }) {
   const { foods, route, go, state } = useApp()
-  const shown = visibleFoods(foods, route.q, route.light)
+  const shown = visibleFoods(foods, route.q, route.light, state.policy)
   const customIds = new Set(state.customFoods.map((food) => food.id))
   return (
     <div className="stack">
@@ -64,7 +70,7 @@ export function FoodList({
                   {food.servingHint}
                 </span>
               </button>
-              <StatusText status={food.ketoStatus} />
+              <StatusText status={foodLight(food.per100g, state.policy)} />
             </div>
           </li>
         ))}
@@ -116,7 +122,7 @@ export function LogFoodScreen() {
 }
 
 function FoodAmount({ food }: { food: Food }) {
-  const { route, go, update, notify } = useApp()
+  const { state, today, route, go, update, notify } = useApp()
   const [grams, setGrams] = useState('100')
   const [error, setError] = useState('')
   const gramsRef = useRef<HTMLInputElement>(null)
@@ -131,7 +137,7 @@ function FoodAmount({ food }: { food: Food }) {
       return
     }
     const entry = entryFromFood({ id: newId(), date: route.date, food, grams: amount })
-    update((current) => ({ ...current, entries: [...current.entries, entry] }))
+    update((current) => withPolicySnapshot({ ...current, entries: [...current.entries, entry] }, route.date, today))
     notify(`已记到${formatDay(route.date)}`)
     go({ tab: 'today', screen: { kind: 'main' }, q: '', light: '' }, 'push')
   }
@@ -141,10 +147,10 @@ function FoodAmount({ food }: { food: Food }) {
       <BackButton onClick={() => go({ screen: { kind: 'log-food', foodId: null } }, 'push')} />
       <h1 className="wrap">{food.name}</h1>
       <p>
-        <StatusText status={food.ketoStatus} />
+        <StatusText status={foodLight(food.per100g, state.policy)} />
       </p>
       <p className="muted">{food.servingHint}</p>
-      <p className="wrap">{food.ketoNote}</p>
+      <p className="wrap">{food.note}</p>
       <Field id="grams" label="克重">
         <input
           ref={gramsRef}
@@ -181,8 +187,7 @@ type FoodDraft = {
   totalCarbs: string
   fiber: string
   servingHint: string
-  ketoStatus: KetoStatus
-  ketoNote: string
+  note: string
 }
 
 function emptyFoodDraft(): FoodDraft {
@@ -194,8 +199,7 @@ function emptyFoodDraft(): FoodDraft {
     totalCarbs: '0',
     fiber: '0',
     servingHint: '',
-    ketoStatus: 'green',
-    ketoNote: '',
+    note: '',
   }
 }
 
@@ -208,8 +212,7 @@ function draftFromFood(food: Food): FoodDraft {
     totalCarbs: String(food.per100g.totalCarbs),
     fiber: String(food.per100g.fiber),
     servingHint: food.servingHint,
-    ketoStatus: food.ketoStatus,
-    ketoNote: food.ketoNote,
+    note: food.note,
   }
 }
 
@@ -240,9 +243,9 @@ export function FoodEditScreen({ id }: { id: string | null }) {
         {food ? (
           <>
             <p>
-              <StatusText status={food.ketoStatus} />
+              <StatusText status={foodLight(food.per100g, state.policy)} />
             </p>
-            <p>{food.ketoNote}</p>
+            <p>{food.note}</p>
             <ProfileList profile={food.per100g} />
           </>
         ) : null}
@@ -278,7 +281,7 @@ export function FoodEditScreen({ id }: { id: string | null }) {
       setError('每 100 克的四个数字都要大于或等于 0。')
       return false
     }
-    if (!draft.servingHint.trim() || !draft.ketoNote.trim() || !draft.category.trim()) {
+    if (!draft.servingHint.trim() || !draft.note.trim() || !draft.category.trim()) {
       setError('分类、手量和一句话说明都要填。')
       return false
     }
@@ -294,8 +297,7 @@ export function FoodEditScreen({ id }: { id: string | null }) {
       category: draft.category.trim(),
       per100g: { fat: fat ?? 0, protein: protein ?? 0, totalCarbs: totalCarbs ?? 0, fiber: fiber ?? 0 },
       servingHint: draft.servingHint.trim(),
-      ketoStatus: draft.ketoStatus,
-      ketoNote: draft.ketoNote.trim(),
+      note: draft.note.trim(),
     }
     update((current) => ({
       ...current,
@@ -383,26 +385,21 @@ export function FoodEditScreen({ id }: { id: string | null }) {
       <Field id="food-hint" label="手量">
         <input id="food-hint" name="food-hint" autoComplete="off" placeholder="例如 一掌心约100g…" value={draft.servingHint} onChange={(event) => patch({ servingHint: event.target.value })} />
       </Field>
-      <Field id="food-status" label="红绿灯">
-        <select
-          id="food-status"
-          name="food-status"
-          value={draft.ketoStatus}
-          onChange={(event) => patch({ ketoStatus: event.target.value as KetoStatus })}
-        >
-          {(Object.keys(STATUS_LABEL) as KetoStatus[]).map((status) => (
-            <option key={status} value={status}>
-              {STATUS_LABEL[status]}
-            </option>
-          ))}
-        </select>
-      </Field>
-      <Field id="food-note" label="一句话">
-        <textarea id="food-note" name="food-note" autoComplete="off" value={draft.ketoNote} onChange={(event) => patch({ ketoNote: event.target.value })} />
+      <Field id="food-note" label="成分提示">
+        <textarea id="food-note" name="food-note" autoComplete="off" value={draft.note} onChange={(event) => patch({ note: event.target.value })} />
       </Field>
       {error ? <p className="error">{error}</p> : null}
       <h2>每 100 克</h2>
-      {preview ? <ProfileList profile={preview} /> : <p className="muted">数字填完整后显示。</p>}
+      {preview ? (
+        <>
+          <p>
+            按当前策略 <StatusText status={foodLight(preview, state.policy)} />
+          </p>
+          <ProfileList profile={preview} />
+        </>
+      ) : (
+        <p className="muted">数字填完整后显示。</p>
+      )}
       <button type="submit" className="primary wide">
         保存食材
       </button>

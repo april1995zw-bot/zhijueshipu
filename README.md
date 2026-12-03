@@ -1,6 +1,6 @@
-# 澄酮
+# 知觉食谱 · Percept
 
-个人用的生酮饮食、食谱和身体记录。澄，是把一天的吃食看清楚；酮，标明这是生酮。第一阶段全部留在这台设备上，可以加到手机主屏幕，离线打开。没有账号，也不上传。
+个人用的饮食、食谱和身体记录。默认是严格生酮，也可以换成温和低碳、均衡控糖，或自己定净碳水上限和三大占比。红绿灯按当前策略现算，不写在食材上。第一阶段全部留在这台设备上，可以加到手机主屏幕，离线打开。没有账号，也不上传。
 
 营养数字来自常见食物成分表的参考值，不是实验室检测。赤藓糖醇在这里按 0 净碳录入：本工具没有糖醇这一项。
 
@@ -29,16 +29,16 @@ Android，Chrome：打开菜单，选「添加到主屏幕」或「安装应用�
 
 记录在浏览器的 localStorage，键名 `ketolog.v1`。内置食材和食谱不写进这份记录。记一笔时复制当时的营养，之后改食材库不会改历史。
 
-清空站点数据、换浏览器或换设备，记录就没了。可以在「我与导出」下载 JSON。
+清空站点数据、换浏览器或换设备，记录就没了。可以在「策略与导出」下载 JSON。
 
 ## 第二阶段
 
 领域计算在 `src/domain/`，不依赖 React。云端和助手接在外面：
 
 - 把 `createLocalStorageRepository` 换成同一个 `KetoRepository` 接口的 Supabase 或 Cloudflare D1 实现。领域层不动。
-- 在这个仓库加 `mcp-server/`，用 tsx 或以后的构建结果导入 `src/domain`，提供 `get_today_keto_status`、`get_keto_history`、`suggest_keto_recipes`。
+- 在这个仓库加 `mcp-server/`，用 tsx 或以后的构建结果导入 `src/domain`，提供 `get_today_status`、`get_history`、`suggest_recipes`。
 
-以后可以直接说：`进入 Phase 2：给澄酮加上云端同步和 MCP Server`
+以后可以直接说：`进入 Phase 2：给知觉食谱加上云端同步和 MCP Server`
 
 ## 部署
 

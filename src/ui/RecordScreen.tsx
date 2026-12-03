@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { writeSensation } from '../domain/days.ts'
 import { addDays, dateRange } from '../domain/dates.ts'
 import { format1 } from '../domain/nutrients.ts'
 import type { DailyElectrolytes, DailyWeight } from '../domain/types.ts'
@@ -72,8 +73,19 @@ function WeightChart({
   )
 }
 
+const SENSATION_TAGS = [
+  '头脑清明',
+  '精力平稳',
+  '饱腹感好',
+  '饭后犯困',
+  '饥饿感强',
+  '头晕/缺电解质',
+  '睡眠良好',
+  '运动状态佳',
+] as const
+
 export function RecordScreen() {
-  const { state, route, go, update, notify } = useApp()
+  const { state, today, route, go, update, notify } = useApp()
   const [span, setSpan] = useState<7 | 14>(7)
   const savedKg = state.weights.find((item) => item.date === route.date)?.kg
   const [kg, setKg] = useState(savedKg === undefined ? '' : String(savedKg))
@@ -85,6 +97,12 @@ export function RecordScreen() {
   const [potassium, setPotassium] = useState('')
   const [magnesium, setMagnesium] = useState('')
   const [electrolyteError, setElectrolyteError] = useState('')
+  const savedSensation = state.dayLogs.find((item) => item.date === route.date)?.sensation
+  const [sensationNote, setSensationNote] = useState(savedSensation?.note ?? '')
+
+  useEffect(() => {
+    setSensationNote(savedSensation?.note ?? '')
+  }, [route.date, savedSensation?.note])
 
   useEffect(() => {
     setKg(savedKg === undefined ? '' : String(savedKg))
@@ -152,7 +170,7 @@ export function RecordScreen() {
           <button type="button" onClick={() => go({ date: addDays(route.date, -1) }, 'push')}>
             上一日
           </button>
-          <h1>记录</h1>
+          <h1>体知</h1>
           <button type="button" onClick={() => go({ date: addDays(route.date, 1) }, 'push')}>
             下一日
           </button>
@@ -315,6 +333,66 @@ export function RecordScreen() {
         <button type="button" onClick={() => go({ screen: { kind: 'shortcuts' } }, 'push')}>
           编辑快捷
         </button>
+      </section>
+
+      <section className="section stack">
+        <h2>身体知觉</h2>
+        <p className="muted">可以不填。点一下记下，再点一下取消。</p>
+        <div className="tags" role="group" aria-label="身体知觉">
+          {SENSATION_TAGS.map((tag) => {
+            const on = savedSensation?.tags.includes(tag) ?? false
+            return (
+              <button
+                key={tag}
+                type="button"
+                aria-pressed={on}
+                onClick={() => {
+                  const current = savedSensation?.tags ?? []
+                  const tags = on ? current.filter((item) => item !== tag) : [...current, tag]
+                  const note = sensationNote.trim()
+                  update((value) =>
+                    writeSensation(value, route.date, today, { tags, note: note || undefined }),
+                  )
+                }}
+              >
+                {tag}
+              </button>
+            )
+          })}
+        </div>
+        <form
+          className="stack"
+          onSubmit={(event) => {
+            event.preventDefault()
+            const note = sensationNote.trim()
+            update((value) =>
+              writeSensation(value, route.date, today, { tags: savedSensation?.tags ?? [], note: note || undefined }),
+            )
+            notify(note || (savedSensation?.tags.length ?? 0) > 0 ? '已记下身体知觉' : '这天没有身体知觉')
+          }}
+        >
+          <div className="field">
+            <label htmlFor="sensation-note">随手记</label>
+            <input
+              id="sensation-note"
+              name="sensation-note"
+              autoComplete="off"
+              value={sensationNote}
+              onChange={(event) => setSensationNote(event.target.value)}
+              onBlur={() => {
+                const note = sensationNote.trim()
+                if (note === (savedSensation?.note ?? '')) return
+                update((value) =>
+                  writeSensation(value, route.date, today, {
+                    tags: savedSensation?.tags ?? [],
+                    note: note || undefined,
+                  }),
+                )
+              }}
+            />
+          </div>
+          <button type="submit">记下这句话</button>
+        </form>
       </section>
     </div>
   )

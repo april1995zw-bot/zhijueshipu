@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { DIET_POLICIES } from '../data/policies.ts'
+import { activatePolicy } from '../domain/days.ts'
 import { buildAgentReport } from '../domain/report.ts'
-import { emptyState, isKetoState } from '../domain/state.ts'
-import type { KetoPolicy, KetoState } from '../domain/types.ts'
+import { emptyState, normalizeState } from '../domain/state.ts'
+import type { KetoState } from '../domain/types.ts'
 import { format1 } from '../domain/nutrients.ts'
-import { ratiosCloseToOne } from '../domain/policy.ts'
+import { customPolicy, ratiosCloseToOne } from '../domain/policy.ts'
 import { useApp } from './context.tsx'
 import { formatDay } from './format.ts'
 import { readNumber } from './number.ts'
 import { useBeforeUnload } from './widgets.tsx'
 
 export function MeScreen() {
-  const { state, route, update, replaceAll, notify } = useApp()
+  const { state, today, route, update, replaceAll, notify } = useApp()
   const [limit, setLimit] = useState(format1(state.policy.netCarbLimit))
   const [fat, setFat] = useState(format1(state.policy.fatRatio * 100))
   const [protein, setProtein] = useState(format1(state.policy.proteinRatio * 100))
@@ -37,7 +39,9 @@ export function MeScreen() {
   const report = buildAgentReport({
     endDate: route.date,
     days,
+    today,
     policy: state.policy,
+    dayLogs: state.dayLogs,
     entries: state.entries,
     weights: state.weights,
     water: state.water,
@@ -67,19 +71,19 @@ export function MeScreen() {
       fatRef.current?.focus()
       return
     }
-    const policy: KetoPolicy = {
+    const policy = customPolicy(state.policy, {
       netCarbLimit: limitN,
       fatRatio: fatN / 100,
       proteinRatio: proteinN / 100,
       carbRatio: carbN / 100,
-    }
+    })
     if (!ratiosCloseToOne(policy)) {
       const sum = (fatN ?? 0) + (proteinN ?? 0) + (carbN ?? 0)
       setPolicyError(`三项比例加起来要接近 100%。现在是 ${format1(sum)}%。`)
       fatRef.current?.focus()
       return
     }
-    update((current) => ({ ...current, policy }))
+    update((current) => activatePolicy(current, policy, today))
     setPolicyError('')
     notify('已保存策略')
   }
@@ -100,7 +104,7 @@ export function MeScreen() {
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = `澄酮-${route.date}.json`
+    link.download = `知觉食谱-${route.date}.json`
     document.body.append(link)
     link.click()
     link.remove()
@@ -111,14 +115,30 @@ export function MeScreen() {
   return (
     <div className="stack">
       <header className="page-head">
-        <h1>我与导出</h1>
+        <h1>策略与导出</h1>
         <p>
-          <span translate="no">澄酮</span>记的是生酮饮食，只存在这台设备上。换浏览器或清掉站点数据，记录就没了。
+          <span translate="no">知觉食谱 · Percept</span> 只存在这台设备上。换浏览器或清掉站点数据，记录就没了。
         </p>
       </header>
 
       <section className="stack">
-        <h2>生酮策略</h2>
+        <h2>饮食策略</h2>
+        <div className="choices" role="group" aria-label="内置策略">
+          {DIET_POLICIES.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              aria-pressed={state.policy.id === preset.id}
+              onClick={() => {
+                update((current) => activatePolicy(current, preset, today))
+                notify(`已换成${preset.name}`)
+              }}
+            >
+              {preset.name}
+            </button>
+          ))}
+        </div>
+        <p className="muted">自定义会沿用现在这套红绿灯阈值。三项比例加起来要接近 100%。</p>
         <form className="stack" onSubmit={savePolicy}>
           <div className="field">
             <label htmlFor="policy-net">净碳水上限（克）</label>
@@ -228,13 +248,14 @@ export function MeScreen() {
                   setImportError('这不是有效的 JSON。')
                   return
                 }
-                if (!isKetoState(parsed)) {
+                const normalized = normalizeState(parsed)
+                if (!normalized) {
                   setPending(null)
-                  setImportError('这份 JSON 不是澄酮的备份。')
+                  setImportError('这份 JSON 不是知觉食谱的备份。')
                   return
                 }
                 setImportError('')
-                setPending(parsed)
+                setPending(normalized)
               })
             }}
           />

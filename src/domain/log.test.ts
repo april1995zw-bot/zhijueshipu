@@ -8,8 +8,7 @@ const food: Food = {
   category: '油脂',
   per100g: { fat: 80, protein: 1, totalCarbs: 1, fiber: 0 },
   servingHint: '一瓷勺约10g',
-  ketoStatus: 'green',
-  ketoNote: '测试',
+  note: '测试',
 }
 
 describe('rescale', () => {

@@ -12,8 +12,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 35, protein: 14, totalCarbs: 0, fiber: 0 },
     servingHint: '一块约80g',
-    ketoStatus: 'green',
-    ketoNote: '肥瘦相间，适合当正餐的主要脂肪。',
+    note: '肥瘦相间，适合当正餐的主要脂肪。',
   },
   {
     id: 'pork-loin',
@@ -21,8 +20,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 5, protein: 20, totalCarbs: 0, fiber: 0 },
     servingHint: '一掌心约100g',
-    ketoStatus: 'yellow',
-    ketoNote: '偏瘦，单独吃脂肪不够，要配油。',
+    note: '偏瘦，单独吃脂肪不够，要配油。',
   },
   {
     id: 'pork-ribs',
@@ -30,8 +28,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 23, protein: 17, totalCarbs: 0, fiber: 0 },
     servingHint: '两根约80g',
-    ketoStatus: 'green',
-    ketoNote: '带骨，可食部分比看起来少，按肉的重量记。',
+    note: '带骨，可食部分比看起来少，按肉的重量记。',
   },
   {
     id: 'ground-pork',
@@ -39,8 +36,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 20, protein: 17, totalCarbs: 0, fiber: 0 },
     servingHint: '一掌心约100g',
-    ketoStatus: 'green',
-    ketoNote: '肥瘦比不固定，买的时候看肥肉比例。',
+    note: '肥瘦比不固定，买的时候看肥肉比例。',
   },
   {
     id: 'beef-tender',
@@ -48,8 +44,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 8, protein: 22, totalCarbs: 0, fiber: 0 },
     servingHint: '一掌心约100g',
-    ketoStatus: 'green',
-    ketoNote: '偏瘦，煎的时候补一块黄油。',
+    note: '偏瘦，煎的时候补一块黄油。',
   },
   {
     id: 'brisket',
@@ -57,8 +52,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 22, protein: 18, totalCarbs: 0, fiber: 0 },
     servingHint: '一块约100g',
-    ketoStatus: 'green',
-    ketoNote: '慢煮也不易柴，脂肪和蛋白质都够。',
+    note: '慢煮也不易柴，脂肪和蛋白质都够。',
   },
   {
     id: 'ground-beef',
@@ -66,8 +60,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 15, protein: 18, totalCarbs: 0, fiber: 0 },
     servingHint: '一掌心约100g',
-    ketoStatus: 'green',
-    ketoNote: '选肥一点的绞肉，太瘦要另加油。',
+    note: '选肥一点的绞肉，太瘦要另加油。',
   },
   {
     id: 'lamb',
@@ -75,8 +68,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 20, protein: 18, totalCarbs: 0, fiber: 0 },
     servingHint: '一块约90g',
-    ketoStatus: 'green',
-    ketoNote: '羊脂很稳，煎到出油就可以。',
+    note: '羊脂很稳，煎到出油就可以。',
   },
   {
     id: 'chicken-breast',
@@ -84,8 +76,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 1.5, protein: 23, totalCarbs: 0, fiber: 0 },
     servingHint: '一掌心约100g',
-    ketoStatus: 'yellow',
-    ketoNote: '蛋白质高、脂肪低，一餐里要另补油。',
+    note: '蛋白质高、脂肪低，一餐里要另补油。',
   },
   {
     id: 'chicken-thigh',
@@ -93,8 +84,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 9, protein: 18, totalCarbs: 0, fiber: 0 },
     servingHint: '一只约120g',
-    ketoStatus: 'green',
-    ketoNote: '带皮更好，皮是这餐的脂肪。',
+    note: '带皮更好，皮是这餐的脂肪。',
   },
   {
     id: 'chicken-wing',
@@ -102,8 +92,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 16, protein: 17, totalCarbs: 0, fiber: 0 },
     servingHint: '两只约80g',
-    ketoStatus: 'green',
-    ketoNote: '皮多，适合当加餐，不要再裹粉。',
+    note: '皮多，适合当加餐，不要再裹粉。',
   },
   {
     id: 'duck',
@@ -111,8 +100,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 18, protein: 16, totalCarbs: 0, fiber: 0 },
     servingHint: '一只约150g',
-    ketoStatus: 'green',
-    ketoNote: '鸭皮脂肪厚，皮下那层留着。',
+    note: '鸭皮脂肪厚，皮下那层留着。',
   },
   {
     id: 'bacon',
@@ -120,8 +108,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 42, protein: 12, totalCarbs: 0.7, fiber: 0 },
     servingHint: '两片约20g',
-    ketoStatus: 'green',
-    ketoNote: '钠高，当调味和脂肪，不要当唯一的肉。',
+    note: '钠高，当调味和脂肪，不要当唯一的肉。',
   },
   {
     id: 'sausage',
@@ -129,8 +116,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 28, protein: 14, totalCarbs: 2, fiber: 0 },
     servingHint: '一根约40g',
-    ketoStatus: 'yellow',
-    ketoNote: '不少香肠加了淀粉，买之前看配料。',
+    note: '不少香肠加了淀粉，买之前看配料。',
   },
   {
     id: 'pork-liver',
@@ -138,8 +124,7 @@ export const FOODS: readonly Food[] = [
     category: '肉类',
     per100g: { fat: 4, protein: 19, totalCarbs: 3, fiber: 0 },
     servingHint: '一块约50g',
-    ketoStatus: 'yellow',
-    ketoNote: '碳水不高，嘌呤高，偶尔一小块。',
+    note: '碳水不高，嘌呤高，偶尔一小块。',
   },
   {
     id: 'salmon',
@@ -147,8 +132,7 @@ export const FOODS: readonly Food[] = [
     category: '水产',
     per100g: { fat: 13, protein: 20, totalCarbs: 0, fiber: 0 },
     servingHint: '一块约120g',
-    ketoStatus: 'green',
-    ketoNote: '肥鱼，油和蛋白质都在肉里。',
+    note: '肥鱼，油和蛋白质都在肉里。',
   },
   {
     id: 'cod',
@@ -156,8 +140,7 @@ export const FOODS: readonly Food[] = [
     category: '水产',
     per100g: { fat: 0.7, protein: 18, totalCarbs: 0, fiber: 0 },
     servingHint: '一块约120g',
-    ketoStatus: 'yellow',
-    ketoNote: '很瘦，煎或蒸之后要加黄油。',
+    note: '很瘦，煎或蒸之后要加黄油。',
   },
   {
     id: 'bass',
@@ -165,8 +148,7 @@ export const FOODS: readonly Food[] = [
     category: '水产',
     per100g: { fat: 3.5, protein: 19, totalCarbs: 0, fiber: 0 },
     servingHint: '一条约200g',
-    ketoStatus: 'green',
-    ketoNote: '清蒸也行，出锅淋一勺油。',
+    note: '清蒸也行，出锅淋一勺油。',
   },
   {
     id: 'shrimp',
@@ -174,8 +156,7 @@ export const FOODS: readonly Food[] = [
     category: '水产',
     per100g: { fat: 1, protein: 24, totalCarbs: 0.2, fiber: 0 },
     servingHint: '一把约100g',
-    ketoStatus: 'yellow',
-    ketoNote: '几乎是纯蛋白质，配黄油才平衡。',
+    note: '几乎是纯蛋白质，配黄油才平衡。',
   },
   {
     id: 'scallop',
@@ -183,8 +164,7 @@ export const FOODS: readonly Food[] = [
     category: '水产',
     per100g: { fat: 0.6, protein: 12, totalCarbs: 3.5, fiber: 0 },
     servingHint: '四粒约60g',
-    ketoStatus: 'yellow',
-    ketoNote: '有一点糖原，一次别堆太多。',
+    note: '有一点糖原，一次别堆太多。',
   },
   {
     id: 'squid',
@@ -192,8 +172,7 @@ export const FOODS: readonly Food[] = [
     category: '水产',
     per100g: { fat: 1.4, protein: 16, totalCarbs: 3, fiber: 0 },
     servingHint: '一掌心约80g',
-    ketoStatus: 'yellow',
-    ketoNote: '碳水不高，但很容易吃多。',
+    note: '碳水不高，但很容易吃多。',
   },
   {
     id: 'tuna',
@@ -201,8 +180,7 @@ export const FOODS: readonly Food[] = [
     category: '水产',
     per100g: { fat: 1, protein: 26, totalCarbs: 0, fiber: 0 },
     servingHint: '一小罐约80g',
-    ketoStatus: 'green',
-    ketoNote: '清水罐头几乎没有脂肪，要自己加油。',
+    note: '清水罐头几乎没有脂肪，要自己加油。',
   },
   {
     id: 'hairtail',
@@ -210,8 +188,7 @@ export const FOODS: readonly Food[] = [
     category: '水产',
     per100g: { fat: 6, protein: 18, totalCarbs: 0, fiber: 0 },
     servingHint: '一段约100g',
-    ketoStatus: 'green',
-    ketoNote: '带一点鱼油，煎到皮脆即可。',
+    note: '带一点鱼油，煎到皮脆即可。',
   },
   {
     id: 'crab',
@@ -219,8 +196,7 @@ export const FOODS: readonly Food[] = [
     category: '水产',
     per100g: { fat: 1.5, protein: 14, totalCarbs: 1, fiber: 0 },
     servingHint: '一只约150g',
-    ketoStatus: 'yellow',
-    ketoNote: '肉很瘦，蟹黄才是脂肪，按可食部记。',
+    note: '肉很瘦，蟹黄才是脂肪，按可食部记。',
   },
   {
     id: 'clam',
@@ -228,8 +204,7 @@ export const FOODS: readonly Food[] = [
     category: '水产',
     per100g: { fat: 1, protein: 11, totalCarbs: 3.5, fiber: 0 },
     servingHint: '一小碗约100g',
-    ketoStatus: 'yellow',
-    ketoNote: '鲜，有一点碳水，汤可以喝掉。',
+    note: '鲜，有一点碳水，汤可以喝掉。',
   },
   {
     id: 'egg',
@@ -237,8 +212,7 @@ export const FOODS: readonly Food[] = [
     category: '蛋奶',
     per100g: { fat: 9, protein: 13, totalCarbs: 1.1, fiber: 0 },
     servingHint: '1个约50g',
-    ketoStatus: 'green',
-    ketoNote: '整颗一起吃，不要只留蛋白。',
+    note: '整颗一起吃，不要只留蛋白。',
   },
   {
     id: 'yolk',
@@ -246,8 +220,7 @@ export const FOODS: readonly Food[] = [
     category: '蛋奶',
     per100g: { fat: 27, protein: 16, totalCarbs: 3.6, fiber: 0 },
     servingHint: '1个约15g',
-    ketoStatus: 'green',
-    ketoNote: '脂肪和大部分微量营养在蛋黄里。',
+    note: '脂肪和大部分微量营养在蛋黄里。',
   },
   {
     id: 'white',
@@ -255,8 +228,7 @@ export const FOODS: readonly Food[] = [
     category: '蛋奶',
     per100g: { fat: 0.1, protein: 11, totalCarbs: 0.7, fiber: 0 },
     servingHint: '1个约35g',
-    ketoStatus: 'yellow',
-    ketoNote: '几乎只有蛋白质，单独吃不生酮。',
+    note: '几乎只有蛋白质，脂肪可以忽略。',
   },
   {
     id: 'butter',
@@ -264,8 +236,7 @@ export const FOODS: readonly Food[] = [
     category: '蛋奶',
     per100g: { fat: 81, protein: 0.9, totalCarbs: 0.1, fiber: 0 },
     servingHint: '一瓷勺约10g',
-    ketoStatus: 'green',
-    ketoNote: '用来补脂肪最直接，按勺计量。',
+    note: '用来补脂肪最直接，按勺计量。',
   },
   {
     id: 'cheddar',
@@ -273,8 +244,7 @@ export const FOODS: readonly Food[] = [
     category: '蛋奶',
     per100g: { fat: 33, protein: 25, totalCarbs: 1.3, fiber: 0 },
     servingHint: '一片约20g',
-    ketoStatus: 'green',
-    ketoNote: '脂肪和蛋白质都高，碳水很少。',
+    note: '脂肪和蛋白质都高，碳水很少。',
   },
   {
     id: 'cream-cheese',
@@ -282,8 +252,7 @@ export const FOODS: readonly Food[] = [
     category: '蛋奶',
     per100g: { fat: 34, protein: 6, totalCarbs: 4, fiber: 0 },
     servingHint: '一瓷勺约15g',
-    ketoStatus: 'green',
-    ketoNote: '涂在黄瓜上当加餐，一次不要挖半盒。',
+    note: '涂在黄瓜上当加餐，一次不要挖半盒。',
   },
   {
     id: 'cream',
@@ -291,8 +260,7 @@ export const FOODS: readonly Food[] = [
     category: '蛋奶',
     per100g: { fat: 35, protein: 2.1, totalCarbs: 2.8, fiber: 0 },
     servingHint: '一小杯约30g',
-    ketoStatus: 'green',
-    ketoNote: '做汤或咖啡用，不要当成牛奶喝一大杯。',
+    note: '做汤或咖啡用，不要当成牛奶喝一大杯。',
   },
   {
     id: 'mozzarella',
@@ -300,8 +268,7 @@ export const FOODS: readonly Food[] = [
     category: '蛋奶',
     per100g: { fat: 22, protein: 22, totalCarbs: 2.2, fiber: 0 },
     servingHint: '一团约30g',
-    ketoStatus: 'green',
-    ketoNote: '碳水仍然低，按团称，不要连包装汁一起算。',
+    note: '碳水仍然低，按团称，不要连包装汁一起算。',
   },
   {
     id: 'greek-yogurt',
@@ -309,8 +276,7 @@ export const FOODS: readonly Food[] = [
     category: '蛋奶',
     per100g: { fat: 5, protein: 10, totalCarbs: 3.6, fiber: 0 },
     servingHint: '一小碗约100g',
-    ketoStatus: 'yellow',
-    ketoNote: '选无糖原味，果味的糖很高。',
+    note: '选无糖原味，果味的糖很高。',
   },
   {
     id: 'milk',
@@ -318,8 +284,7 @@ export const FOODS: readonly Food[] = [
     category: '蛋奶',
     per100g: { fat: 3.2, protein: 3, totalCarbs: 4.8, fiber: 0 },
     servingHint: '一杯约250g',
-    ketoStatus: 'red',
-    ketoNote: '乳糖不低，一杯就能占掉不少全天额度。',
+    note: '乳糖不低，一杯就能占掉不少全天额度。',
   },
   {
     id: 'broccoli',
@@ -327,8 +292,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.4, protein: 2.8, totalCarbs: 6.6, fiber: 2.6 },
     servingHint: '一朵约80g',
-    ketoStatus: 'green',
-    ketoNote: '净碳不高，可以当主菜配肉。',
+    note: '净碳不高，可以当主菜配肉。',
   },
   {
     id: 'spinach',
@@ -336,8 +300,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.4, protein: 2.9, totalCarbs: 3.6, fiber: 2.2 },
     servingHint: '一小把约80g',
-    ketoStatus: 'green',
-    ketoNote: '体积大、净碳低，适合垫在碗底。',
+    note: '体积大、净碳低，适合垫在碗底。',
   },
   {
     id: 'lettuce',
@@ -345,8 +308,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.2, protein: 1.4, totalCarbs: 2.9, fiber: 1.3 },
     servingHint: '两片约30g',
-    ketoStatus: 'green',
-    ketoNote: '当碗用，几乎不占额度。',
+    note: '当碗用，几乎不占额度。',
   },
   {
     id: 'cucumber',
@@ -354,8 +316,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.1, protein: 0.7, totalCarbs: 3.6, fiber: 0.5 },
     servingHint: '一根约150g',
-    ketoStatus: 'green',
-    ketoNote: '水分多，适合卷奶酪。',
+    note: '水分多，适合卷奶酪。',
   },
   {
     id: 'tomato',
@@ -363,8 +324,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.2, protein: 0.9, totalCarbs: 3.9, fiber: 1.2 },
     servingHint: '一个约120g',
-    ketoStatus: 'yellow',
-    ketoNote: '比叶菜甜，炒蛋时控制个数。',
+    note: '比叶菜甜，炒蛋时控制个数。',
   },
   {
     id: 'asparagus',
@@ -372,8 +332,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.1, protein: 2.2, totalCarbs: 3.9, fiber: 2.1 },
     servingHint: '五根约80g',
-    ketoStatus: 'green',
-    ketoNote: '净碳低，和鱼一起煎很合适。',
+    note: '净碳低，和鱼一起煎很合适。',
   },
   {
     id: 'cauliflower',
@@ -381,8 +340,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.3, protein: 1.9, totalCarbs: 5, fiber: 2 },
     servingHint: '一小朵约100g',
-    ketoStatus: 'green',
-    ketoNote: '切碎可以当饭，仍要算净碳。',
+    note: '切碎可以当饭，仍要算净碳。',
   },
   {
     id: 'mushroom',
@@ -390,8 +348,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.3, protein: 3.1, totalCarbs: 3.3, fiber: 1 },
     servingHint: '一把约80g',
-    ketoStatus: 'green',
-    ketoNote: '鲜味够，黄油一煎就行。',
+    note: '鲜味够，黄油一煎就行。',
   },
   {
     id: 'bell-pepper',
@@ -399,8 +356,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.2, protein: 1, totalCarbs: 4.6, fiber: 1.7 },
     servingHint: '一个约80g',
-    ketoStatus: 'yellow',
-    ketoNote: '比叶菜甜一点，当配菜可以。',
+    note: '比叶菜甜一点，当配菜可以。',
   },
   {
     id: 'zucchini',
@@ -408,8 +364,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.3, protein: 1.2, totalCarbs: 3.1, fiber: 1 },
     servingHint: '半根约100g',
-    ketoStatus: 'green',
-    ketoNote: '水分大，煎软即可，不必煮成泥。',
+    note: '水分大，煎软即可，不必煮成泥。',
   },
   {
     id: 'napa',
@@ -417,8 +372,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.2, protein: 1.5, totalCarbs: 3.2, fiber: 1 },
     servingHint: '两片约80g',
-    ketoStatus: 'green',
-    ketoNote: '做汤很合适，净碳低。',
+    note: '做汤很合适，净碳低。',
   },
   {
     id: 'celery',
@@ -426,8 +380,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.2, protein: 0.7, totalCarbs: 3, fiber: 1.6 },
     servingHint: '一根约40g',
-    ketoStatus: 'green',
-    ketoNote: '主要是纤维和水分，当脆的配菜。',
+    note: '主要是纤维和水分，当脆的配菜。',
   },
   {
     id: 'onion',
@@ -435,8 +388,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.1, protein: 1.1, totalCarbs: 9.3, fiber: 1.7 },
     servingHint: '半个约60g',
-    ketoStatus: 'yellow',
-    ketoNote: '比叶菜甜，一大碗会顶满额度。',
+    note: '比叶菜甜，一大碗会顶满额度。',
   },
   {
     id: 'garlic',
@@ -444,8 +396,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.5, protein: 6.4, totalCarbs: 33, fiber: 2.1 },
     servingHint: '一瓣约5g',
-    ketoStatus: 'yellow',
-    ketoNote: '按瓣算问题不大，不要按一百克吃。',
+    note: '按瓣算问题不大，不要按一百克吃。',
   },
   {
     id: 'ginger',
@@ -453,8 +404,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 0.8, protein: 1.8, totalCarbs: 18, fiber: 2 },
     servingHint: '三片约10g',
-    ketoStatus: 'yellow',
-    ketoNote: '用来去腥，几片就够。',
+    note: '用来去腥，几片就够。',
   },
   {
     id: 'avocado',
@@ -462,8 +412,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 15, protein: 2, totalCarbs: 8.5, fiber: 6.7 },
     servingHint: '半个约70g',
-    ketoStatus: 'green',
-    ketoNote: '纤维高，净碳不高，是少见的高脂果实。',
+    note: '纤维高，净碳不高，是少见的高脂果实。',
   },
   {
     id: 'olive-oil',
@@ -471,8 +420,7 @@ export const FOODS: readonly Food[] = [
     category: '油脂',
     per100g: { fat: 100, protein: 0, totalCarbs: 0, fiber: 0 },
     servingHint: '一瓷勺约10g',
-    ketoStatus: 'green',
-    ketoNote: '用来补脂肪，本身没有碳水。',
+    note: '用来补脂肪，本身没有碳水。',
   },
   {
     id: 'coconut-oil',
@@ -480,8 +428,7 @@ export const FOODS: readonly Food[] = [
     category: '油脂',
     per100g: { fat: 100, protein: 0, totalCarbs: 0, fiber: 0 },
     servingHint: '一瓷勺约10g',
-    ketoStatus: 'green',
-    ketoNote: '耐热，可以煎肉，也可以加进热饮。',
+    note: '耐热，可以煎肉，也可以加进热饮。',
   },
   {
     id: 'lard',
@@ -489,8 +436,7 @@ export const FOODS: readonly Food[] = [
     category: '油脂',
     per100g: { fat: 99, protein: 0, totalCarbs: 0, fiber: 0 },
     servingHint: '一瓷勺约10g',
-    ketoStatus: 'green',
-    ketoNote: '家常热油，按勺计量，不要随手倒。',
+    note: '家常热油，按勺计量，不要随手倒。',
   },
   {
     id: 'mct',
@@ -498,8 +444,7 @@ export const FOODS: readonly Food[] = [
     category: '油脂',
     per100g: { fat: 100, protein: 0, totalCarbs: 0, fiber: 0 },
     servingHint: '一瓷勺约10g',
-    ketoStatus: 'green',
-    ketoNote: '只加进已经热的饮料，空腹一大勺容易泻。',
+    note: '只加进已经热的饮料，空腹一大勺容易泻。',
   },
   {
     id: 'sesame-oil',
@@ -507,8 +452,7 @@ export const FOODS: readonly Food[] = [
     category: '油脂',
     per100g: { fat: 100, protein: 0, totalCarbs: 0, fiber: 0 },
     servingHint: '一瓷勺约10g',
-    ketoStatus: 'green',
-    ketoNote: '最后淋，用来提香，不拿来长时间煎。',
+    note: '最后淋，用来提香，不拿来长时间煎。',
   },
   {
     id: 'avocado-oil',
@@ -516,8 +460,7 @@ export const FOODS: readonly Food[] = [
     category: '油脂',
     per100g: { fat: 100, protein: 0, totalCarbs: 0, fiber: 0 },
     servingHint: '一瓷勺约10g',
-    ketoStatus: 'green',
-    ketoNote: '烟点高，适合煎肉和煎鱼。',
+    note: '烟点高，适合煎肉和煎鱼。',
   },
   {
     id: 'salt',
@@ -525,8 +468,7 @@ export const FOODS: readonly Food[] = [
     category: '调味',
     per100g: { fat: 0, protein: 0, totalCarbs: 0, fiber: 0 },
     servingHint: '一小撮约1g',
-    ketoStatus: 'green',
-    ketoNote: '没有热量，钠从这里来，别和酱汁重复加很咸。',
+    note: '没有热量，钠从这里来，别和酱汁重复加很咸。',
   },
   {
     id: 'soy',
@@ -534,8 +476,7 @@ export const FOODS: readonly Food[] = [
     category: '调味',
     per100g: { fat: 0, protein: 8, totalCarbs: 5.5, fiber: 0.4 },
     servingHint: '一瓷勺约10g',
-    ketoStatus: 'yellow',
-    ketoNote: '有碳水，一勺问题不大，别浇半碗。',
+    note: '有碳水，一勺问题不大，别浇半碗。',
   },
   {
     id: 'vinegar',
@@ -543,8 +484,7 @@ export const FOODS: readonly Food[] = [
     category: '调味',
     per100g: { fat: 0, protein: 0.1, totalCarbs: 0.6, fiber: 0 },
     servingHint: '一瓷勺约10g',
-    ketoStatus: 'green',
-    ketoNote: '酸味可以少放一点盐。',
+    note: '酸味可以少放一点盐。',
   },
   {
     id: 'erythritol',
@@ -552,8 +492,7 @@ export const FOODS: readonly Food[] = [
     category: '调味',
     per100g: { fat: 0, protein: 0, totalCarbs: 0, fiber: 0 },
     servingHint: '一瓷勺约5g',
-    ketoStatus: 'green',
-    ketoNote: '本工具没有糖醇项，赤藓糖醇按 0 净碳录入。',
+    note: '本工具没有糖醇项，赤藓糖醇按 0 净碳录入。',
   },
   {
     id: 'black-pepper',
@@ -561,8 +500,7 @@ export const FOODS: readonly Food[] = [
     category: '调味',
     per100g: { fat: 3, protein: 10, totalCarbs: 64, fiber: 26 },
     servingHint: '一小撮约1g',
-    ketoStatus: 'green',
-    ketoNote: '用量极少，按撮算，不要按一百克理解。',
+    note: '用量极少，按撮算，不要按一百克理解。',
   },
   {
     id: 'chili',
@@ -570,8 +508,7 @@ export const FOODS: readonly Food[] = [
     category: '调味',
     per100g: { fat: 14, protein: 13, totalCarbs: 30, fiber: 20 },
     servingHint: '一瓷勺约3g',
-    ketoStatus: 'yellow',
-    ketoNote: '辣味来源，一大勺会带进可见的碳水。',
+    note: '辣味来源，一大勺会带进可见的碳水。',
   },
   {
     id: 'curry',
@@ -579,8 +516,7 @@ export const FOODS: readonly Food[] = [
     category: '调味',
     per100g: { fat: 10, protein: 12, totalCarbs: 25, fiber: 10 },
     servingHint: '一瓷勺约5g',
-    ketoStatus: 'yellow',
-    ketoNote: '粉里有香料和一点淀粉，按勺算。',
+    note: '粉里有香料和一点淀粉，按勺算。',
   },
   {
     id: 'douban',
@@ -588,8 +524,7 @@ export const FOODS: readonly Food[] = [
     category: '调味',
     per100g: { fat: 3, protein: 4, totalCarbs: 15, fiber: 2 },
     servingHint: '一瓷勺约15g',
-    ketoStatus: 'yellow',
-    ketoNote: '咸，而且有豆和淀粉，一小勺调色即可。',
+    note: '咸，而且有豆和淀粉，一小勺调色即可。',
   },
   {
     id: 'fish-sauce',
@@ -597,8 +532,7 @@ export const FOODS: readonly Food[] = [
     category: '调味',
     per100g: { fat: 0, protein: 10, totalCarbs: 3.5, fiber: 0 },
     servingHint: '一瓷勺约10g',
-    ketoStatus: 'yellow',
-    ketoNote: '鲜，钠很高，可以代替一部分盐。',
+    note: '鲜，钠很高，可以代替一部分盐。',
   },
   {
     id: 'almond',
@@ -606,8 +540,7 @@ export const FOODS: readonly Food[] = [
     category: '坚果',
     per100g: { fat: 50, protein: 21, totalCarbs: 22, fiber: 12 },
     servingHint: '一把约15g',
-    ketoStatus: 'yellow',
-    ketoNote: '净碳还行，一把就停，不要抓着吃。',
+    note: '净碳还行，一把就停，不要抓着吃。',
   },
   {
     id: 'walnut',
@@ -615,8 +548,7 @@ export const FOODS: readonly Food[] = [
     category: '坚果',
     per100g: { fat: 65, protein: 15, totalCarbs: 14, fiber: 7 },
     servingHint: '两颗约10g',
-    ketoStatus: 'green',
-    ketoNote: '脂肪高，当加餐，不当主食。',
+    note: '脂肪高，当加餐，不当主食。',
   },
   {
     id: 'peanut',
@@ -624,8 +556,7 @@ export const FOODS: readonly Food[] = [
     category: '坚果',
     per100g: { fat: 49, protein: 26, totalCarbs: 16, fiber: 8 },
     servingHint: '一把约20g',
-    ketoStatus: 'yellow',
-    ketoNote: '比核桃更容易吃超量，先数颗数。',
+    note: '比核桃更容易吃超量，先数颗数。',
   },
   {
     id: 'macadamia',
@@ -633,8 +564,7 @@ export const FOODS: readonly Food[] = [
     category: '坚果',
     per100g: { fat: 76, protein: 8, totalCarbs: 14, fiber: 9 },
     servingHint: '五颗约15g',
-    ketoStatus: 'green',
-    ketoNote: '坚果里最接近生酮脂肪比例的一种。',
+    note: '脂肪高，蛋白质也有，碳水大多在纤维里。',
   },
   {
     id: 'sesame',
@@ -642,8 +572,7 @@ export const FOODS: readonly Food[] = [
     category: '坚果',
     per100g: { fat: 50, protein: 18, totalCarbs: 23, fiber: 12 },
     servingHint: '一瓷勺约8g',
-    ketoStatus: 'yellow',
-    ketoNote: '撒在菜上即可，不要当主食。',
+    note: '撒在菜上即可，不要当主食。',
   },
   {
     id: 'coffee',
@@ -651,8 +580,7 @@ export const FOODS: readonly Food[] = [
     category: '饮品',
     per100g: { fat: 0, protein: 0, totalCarbs: 0, fiber: 0 },
     servingHint: '一杯约250g',
-    ketoStatus: 'green',
-    ketoNote: '不加糖不加奶就是零热量。',
+    note: '不加糖不加奶就是零热量。',
   },
   {
     id: 'tea',
@@ -660,8 +588,7 @@ export const FOODS: readonly Food[] = [
     category: '饮品',
     per100g: { fat: 0, protein: 0, totalCarbs: 0, fiber: 0 },
     servingHint: '一杯约250g',
-    ketoStatus: 'green',
-    ketoNote: '不加糖不加奶就是零热量。',
+    note: '不加糖不加奶就是零热量。',
   },
   {
     id: 'soda',
@@ -669,8 +596,7 @@ export const FOODS: readonly Food[] = [
     category: '饮品',
     per100g: { fat: 0, protein: 0, totalCarbs: 0, fiber: 0 },
     servingHint: '一杯约250g',
-    ketoStatus: 'green',
-    ketoNote: '确认配料里没有糖和果汁。',
+    note: '确认配料里没有糖和果汁。',
   },
   {
     id: 'coconut-water',
@@ -678,8 +604,7 @@ export const FOODS: readonly Food[] = [
     category: '饮品',
     per100g: { fat: 0.2, protein: 0.7, totalCarbs: 6, fiber: 0 },
     servingHint: '一杯约250g',
-    ketoStatus: 'red',
-    ketoNote: '看着清淡，一杯的糖不少。',
+    note: '看着清淡，一杯的糖不少。',
   },
   {
     id: 'beer',
@@ -687,8 +612,7 @@ export const FOODS: readonly Food[] = [
     category: '饮品',
     per100g: { fat: 0, protein: 0.5, totalCarbs: 3.6, fiber: 0 },
     servingHint: '一杯约250g',
-    ketoStatus: 'red',
-    ketoNote: '麦芽糖集中，一杯就能占掉大部分额度。',
+    note: '麦芽糖集中，一杯就能占掉大部分额度。',
   },
   {
     id: 'coconut-milk',
@@ -696,8 +620,7 @@ export const FOODS: readonly Food[] = [
     category: '饮品',
     per100g: { fat: 18, protein: 2, totalCarbs: 3, fiber: 0 },
     servingHint: '一小杯约50g',
-    ketoStatus: 'green',
-    ketoNote: '这是罐装椰浆，不是椰子水。',
+    note: '这是罐装椰浆，不是椰子水。',
   },
   {
     id: 'nori',
@@ -705,8 +628,7 @@ export const FOODS: readonly Food[] = [
     category: '蔬菜',
     per100g: { fat: 2, protein: 35, totalCarbs: 44, fiber: 36 },
     servingHint: '一张约2g',
-    ketoStatus: 'green',
-    ketoNote: '干海苔很轻，按张算，不要按干重一百克理解。',
+    note: '干海苔很轻，按张算，不要按干重一百克理解。',
   },
   {
     id: 'potato',
@@ -714,8 +636,7 @@ export const FOODS: readonly Food[] = [
     category: '淀粉',
     per100g: { fat: 0.1, protein: 2, totalCarbs: 17, fiber: 2.2 },
     servingHint: '一个约150g',
-    ketoStatus: 'red',
-    ketoNote: '淀粉高，生酮期不拿来当菜。',
+    note: '淀粉高，按主食计。',
   },
   {
     id: 'corn',
@@ -723,8 +644,7 @@ export const FOODS: readonly Food[] = [
     category: '淀粉',
     per100g: { fat: 1.2, protein: 3.2, totalCarbs: 19, fiber: 2.7 },
     servingHint: '半根约100g',
-    ketoStatus: 'red',
-    ketoNote: '甜而且是淀粉，额度一下就没了。',
+    note: '甜而且是淀粉，额度一下就没了。',
   },
   {
     id: 'pumpkin',
@@ -732,8 +652,7 @@ export const FOODS: readonly Food[] = [
     category: '淀粉',
     per100g: { fat: 0.1, protein: 1, totalCarbs: 7.5, fiber: 0.5 },
     servingHint: '一块约100g',
-    ketoStatus: 'red',
-    ketoNote: '比叶菜甜得多，容易不知不觉吃超。',
+    note: '比叶菜甜得多，容易不知不觉吃超。',
   },
   {
     id: 'carrot',
@@ -741,8 +660,7 @@ export const FOODS: readonly Food[] = [
     category: '淀粉',
     per100g: { fat: 0.2, protein: 0.9, totalCarbs: 9.6, fiber: 2.8 },
     servingHint: '一根约80g',
-    ketoStatus: 'red',
-    ketoNote: '当配色可以几片，当主菜会超。',
+    note: '当配色可以几片，当主菜会超。',
   },
   {
     id: 'rice',
@@ -750,8 +668,7 @@ export const FOODS: readonly Food[] = [
     category: '淀粉',
     per100g: { fat: 0.3, protein: 2.6, totalCarbs: 28, fiber: 0.3 },
     servingHint: '一小碗约100g',
-    ketoStatus: 'red',
-    ketoNote: '一碗就超过全天净碳额度。',
+    note: '一碗就超过全天净碳额度。',
   },
   {
     id: 'noodle',
@@ -759,8 +676,7 @@ export const FOODS: readonly Food[] = [
     category: '淀粉',
     per100g: { fat: 0.6, protein: 4, totalCarbs: 25, fiber: 1.2 },
     servingHint: '一小碗约100g',
-    ketoStatus: 'red',
-    ketoNote: '和米饭一样，是淀粉主食。',
+    note: '和米饭一样，是淀粉主食。',
   },
   {
     id: 'bread',
@@ -768,8 +684,7 @@ export const FOODS: readonly Food[] = [
     category: '淀粉',
     per100g: { fat: 3, protein: 8, totalCarbs: 49, fiber: 2.7 },
     servingHint: '一片约30g',
-    ketoStatus: 'red',
-    ketoNote: '一片的净碳通常就超过全天额度。',
+    note: '一片的净碳通常就超过全天额度。',
   },
   {
     id: 'sugar',
@@ -777,7 +692,6 @@ export const FOODS: readonly Food[] = [
     category: '淀粉',
     per100g: { fat: 0, protein: 0, totalCarbs: 100, fiber: 0 },
     servingHint: '一瓷勺约10g',
-    ketoStatus: 'red',
-    ketoNote: '纯糖，生酮里没有常用的量。',
+    note: '纯糖，没有可以忽略的用量。',
   },
 ]

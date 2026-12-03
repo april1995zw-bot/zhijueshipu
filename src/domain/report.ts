@@ -2,9 +2,12 @@ import type {
   DailyElectrolytes,
   DailyWater,
   DailyWeight,
+  DayLog,
+  DietPolicy,
   FoodLogEntry,
-  KetoPolicy,
+  Sensation,
 } from './types.ts'
+import { policyForDay } from './days.ts'
 import { dateRange } from './dates.ts'
 import { entriesOn, sumEntries } from './log.ts'
 import { format1, macroCalories, macroRatios, netCarbs } from './nutrients.ts'
@@ -12,7 +15,9 @@ import { format1, macroCalories, macroRatios, netCarbs } from './nutrients.ts'
 export type AgentReportInput = {
   readonly endDate: string
   readonly days: 1 | 7
-  readonly policy: KetoPolicy
+  readonly today: string
+  readonly policy: DietPolicy
+  readonly dayLogs: readonly DayLog[]
   readonly entries: readonly FoodLogEntry[]
   readonly weights: readonly DailyWeight[]
   readonly water: readonly DailyWater[]
@@ -29,11 +34,20 @@ function budgetLine(net: number, limit: number): string {
   return `净碳水 ${format1(net)} g，上限 ${format1(limit)} g，超出 ${format1(-left)} g`
 }
 
+function sensationLine(sensation: Sensation | undefined): string {
+  if (!sensation || (sensation.tags.length === 0 && !sensation.note)) return '身体知觉：没有记录'
+  const tags = sensation.tags.length > 0 ? sensation.tags.join('、') : '没有标签'
+  const note = sensation.note ? `备注：${sensation.note}` : '没有备注'
+  return `身体知觉：${tags}。${note}`
+}
+
 function dayBlock(date: string, input: AgentReportInput): string {
   const dayEntries = entriesOn(input.entries, date)
   const profile = sumEntries(dayEntries)
   const ratios = macroRatios(profile)
   const net = netCarbs(profile)
+  const policy = policyForDay(input.dayLogs, date, input.policy, input.today)
+  const sensation = input.dayLogs.find((item) => item.date === date)?.sensation
   const weight = input.weights.find((item) => item.date === date)
   const water = input.water.find((item) => item.date === date)
   const electrolytes = input.electrolytes.find((item) => item.date === date)
@@ -43,10 +57,12 @@ function dayBlock(date: string, input: AgentReportInput): string {
       : ['食物：', ...dayEntries.map((entry) => `- ${entry.name} ${entry.amountLabel}`)].join('\n')
   const lines = [
     `## ${date}`,
+    `当日策略：${policy.name}`,
     `热量 ${format1(macroCalories(profile))} kcal`,
     ratioLine('实际比例', ratios.fat, ratios.protein, ratios.carb),
-    budgetLine(net, input.policy.netCarbLimit),
+    budgetLine(net, policy.netCarbLimit),
     foods,
+    sensationLine(sensation),
     `体重：${weight ? `${format1(weight.kg)} kg` : '没有记录'}`,
     `饮水：${format1(water?.ml ?? 0)} ml`,
     `电解质：钠 ${format1(electrolytes?.sodiumMg ?? 0)} mg，钾 ${format1(electrolytes?.potassiumMg ?? 0)} mg，镁 ${format1(electrolytes?.magnesiumMg ?? 0)} mg`,
@@ -77,10 +93,11 @@ export function buildAgentReport(input: AgentReportInput): string {
   const dates = dateRange(input.endDate, input.days)
   const scope = input.days === 1 ? `${input.endDate}（今日）` : `${dates[0]} 至 ${input.endDate}（最近 7 天）`
   const header = [
-    '# 澄酮简报',
+    '# 知觉食谱简报',
     `范围：${scope}`,
     '',
-    '## 策略',
+    '## 当前策略',
+    input.policy.name,
     `净碳水上限 ${format1(input.policy.netCarbLimit)} g`,
     ratioLine('目标比例', input.policy.fatRatio, input.policy.proteinRatio, input.policy.carbRatio),
   ]

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { addDays } from '../domain/dates.ts'
+import { policyForDay, withPolicySnapshot } from '../domain/days.ts'
 import { entriesFromPreset, entriesOn, presetFromEntries, rescaleEntry, sumEntries } from '../domain/log.ts'
 import { format1, macroCalories, macroRatios, netCarbs } from '../domain/nutrients.ts'
 import { carbSignal, remainingNet } from '../domain/policy.ts'
@@ -18,7 +19,8 @@ export function TodayScreen() {
   const ratios = macroRatios(profile)
   const net = netCarbs(profile)
   const left = remainingNet(net, state.policy)
-  const signal = carbSignal(net, state.policy.netCarbLimit)
+  const policy = policyForDay(state.dayLogs, route.date, state.policy, today)
+  const signal = carbSignal(net, policy.netCarbLimit)
   const tone = signalClass(signal)
 
   function savePreset(event: FormEvent) {
@@ -50,7 +52,7 @@ export function TodayScreen() {
         route.date,
         preset.items.map(() => newId()),
       )
-      return { ...current, entries: [...current.entries, ...additions] }
+      return withPolicySnapshot({ ...current, entries: [...current.entries, ...additions] }, route.date, today)
     })
     notify(`已记到${formatDay(route.date)}`)
   }
@@ -68,6 +70,9 @@ export function TodayScreen() {
           </button>
         </div>
         {route.date === today ? <p className="muted">{formatDay(route.date)}</p> : null}
+        <button type="button" className="badge" onClick={() => go({ tab: 'me', screen: { kind: 'main' } }, 'push')}>
+          {route.date === today ? policy.name : `这天按${policy.name}`}
+        </button>
         {route.date !== today ? (
           <button type="button" onClick={() => go({ date: today }, 'push')}>
             回到今天
@@ -84,7 +89,7 @@ export function TodayScreen() {
         </p>
         <p className={tone}>{SIGNAL_LABEL[signal]}</p>
         <p className="num">
-          已吃 {format1(net)} / {format1(state.policy.netCarbLimit)} g
+          已吃 {format1(net)} / {format1(policy.netCarbLimit)} g
         </p>
       </section>
 
@@ -94,9 +99,9 @@ export function TodayScreen() {
         <MacroBar
           label="目标"
           ratios={{
-            fat: state.policy.fatRatio,
-            protein: state.policy.proteinRatio,
-            carb: state.policy.carbRatio,
+            fat: policy.fatRatio,
+            protein: policy.proteinRatio,
+            carb: policy.carbRatio,
           }}
         />
         <dl className="stats">
@@ -122,8 +127,8 @@ export function TodayScreen() {
           </div>
         </dl>
         <p className="muted num">
-          目标 {format1(state.policy.fatRatio * 100)}% 脂肪，{format1(state.policy.proteinRatio * 100)}% 蛋白质，
-          {format1(state.policy.carbRatio * 100)}% 碳水
+          目标 {format1(policy.fatRatio * 100)}% 脂肪，{format1(policy.proteinRatio * 100)}% 蛋白质，
+          {format1(policy.carbRatio * 100)}% 碳水
         </p>
       </section>
 

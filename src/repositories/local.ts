@@ -1,4 +1,4 @@
-import { emptyState, isKetoState } from '../domain/state.ts'
+import { emptyState, normalizeState } from '../domain/state.ts'
 import type { KetoRepository, KeyValueStore } from './types.ts'
 
 export const STORAGE_KEY = 'ketolog.v1'
@@ -14,8 +14,9 @@ export function createLocalStorageRepository(storage: KeyValueStore, key = STORA
       } catch {
         throw new Error('本机记录损坏，无法读取。')
       }
-      if (!isKetoState(parsed)) throw new Error('本机记录格式不对，无法读取。')
-      return parsed
+      const state = normalizeState(parsed)
+      if (!state) throw new Error('本机记录格式不对，无法读取。')
+      return state
     },
     async save(state) {
       storage.setItem(key, JSON.stringify(state))
